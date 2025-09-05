@@ -1,0 +1,38 @@
+import React, { useState } from "react";
+import { Button, Pressable, View, Text } from "react-native";
+
+import { styles } from "./BatButtonStyle";
+import { BatTextInput } from "../BatTextInput/BatTextInput";
+import generatePass from "../../services/generatePassword";
+
+import * as Clipboard from "expo-clipboard";
+
+export function BatButton() {
+  const [pass,setPass] = useState('' )
+
+  function handleGenerateButton(){
+    let generatetoken = generatePass()
+    setPass(generatetoken)
+  }
+  function handleCopyButton(){
+    Clipboard.setStringAsync(pass)
+  }
+
+  return (
+    <>
+     <BatTextInput pass={pass}/>
+      <Pressable
+        onPress={handleGenerateButton}
+        style={styles.button}
+      >
+        <Text style={styles.text}>GENERATE</Text>
+      </Pressable>
+      <Pressable
+        onPress={handleCopyButton}
+        style={styles.button}
+      >
+        <Text style={styles.text}>COPY</Text>
+      </Pressable>
+    </>
+  );
+}
